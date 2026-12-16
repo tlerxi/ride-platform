@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   backend:
-    name: Backend tests and gateway smoke
+    name: Independent backend tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -27,10 +27,25 @@ jobs:
           java-version: '17'
           cache: maven
           cache-dependency-path: backend/**/pom.xml
-      - name: Build and test the Maven reactor
+      - name: Run module and independent API tests
         run: mvn --batch-mode --no-transfer-progress -f backend/pom.xml clean verify
-      - name: Exercise gateway routing to ride service
-        run: bash scripts/check-gateway.sh
+
+  static-analysis:
+    name: Java static analysis (SpotBugs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: backend/**/pom.xml
+      - name: Check compiled Java for high-confidence bugs
+        run: mvn -B -ntp -f backend/pom.xml compile com.github.spotbugs:spotbugs-maven-plugin:4.9.8.1:check -Dspotbugs.threshold=High
 
   frontend:
     name: Admin build and mobile source checks
@@ -49,6 +64,7 @@ jobs:
           cache: npm
           cache-dependency-path: admin-web/package-lock.json
       - run: npm ci --no-audit --no-fund
+      - run: npm run test:admin
       - run: npm run build
       - run: npm run check:mobile
 

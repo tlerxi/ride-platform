@@ -5,4 +5,5 @@
 .env
 .env.local
 .env.*.local
+deploy/.mysql-ha.local/
 *.log

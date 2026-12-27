@@ -1,6 +1,9 @@
 #requires -Version 5.1
 [CmdletBinding()]
-param([string]$FlywayPath = 'flyway')
+param(
+    [string]$FlywayPath = 'flyway',
+    [switch]$Watch
+)
 
 $ErrorActionPreference = 'Stop'
 $envFile = Join-Path $PSScriptRoot '.env'
@@ -147,6 +150,21 @@ function Invoke-Migration {
 if (-not (Test-Path -LiteralPath $envFile -PathType Leaf)) {
     throw 'Create deploy/.env with MYSQL_HA_ROOT_PASSWORD before starting MySQL.'
 }
+$controller = Join-Path $PSScriptRoot 'mysql\watch-mysql-ha.mjs'
+$roleDirectory = Join-Path $PSScriptRoot '.mysql-ha.local'
+$existingRoles = Test-Path -Path (Join-Path $roleDirectory '*.json') -PathType Leaf
+if ($existingRoles -and -not $Watch) {
+    throw 'Managed MySQL roles exist. Restart with -Watch to resume the elected writers.'
+}
+if ($Watch -and -not (Get-Command node -CommandType Application -ErrorAction SilentlyContinue)) {
+    throw 'Node.js is required when starting with -Watch.'
+}
+if ($existingRoles) {
+    & docker @composeArgs up -d --no-recreate
+    if ($LASTEXITCODE -ne 0) { throw 'Docker Compose could not start the existing MySQL containers.' }
+    & node $controller
+    exit $LASTEXITCODE
+}
 $flyway = Get-Command $FlywayPath -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $flyway) { throw 'Flyway CLI is required. Put it on PATH or provide -FlywayPath.' }
 
@@ -157,4 +175,8 @@ foreach ($group in $groups) {
     Write-Host "Checking replication for $($group.Schema)..."
     Initialize-Replication $group
     Invoke-Migration $group $flyway.Path
+}
+if ($Watch) {
+    & node $controller
+    exit $LASTEXITCODE
 }

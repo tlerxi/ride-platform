@@ -479,9 +479,6 @@ watch(activeTab, (tab) => { loadList(tab) }, { immediate: true })
 <style scoped>
 .operations { display: grid; gap: var(--panel-gap); }
 .operations > .page-head, .operations > .panel { margin-bottom: 0; }
-.operations-tabs { display: flex; gap: .35rem; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
-.operation-tab { background: none; color: var(--muted); border: 0; border-bottom: 2px solid transparent; padding: .6rem .75rem; font-size: .9375rem; cursor: pointer; }
-.operation-tab[aria-current="page"] { color: var(--accent); border-bottom-color: currentColor; font-weight: 650; }
 .status[data-tone="success"] { background: var(--status-success-bg); color: var(--status-success-text); }
 .status[data-tone="warning"] { background: var(--status-warning-bg); color: var(--status-warning-text); }
 .status[data-tone="danger"] { background: var(--status-error-bg); color: var(--status-error-text); }

@@ -10,9 +10,9 @@ import { demoOrder, isTripInProgress, orderFilters, selectedOrderFilter } from '
 import { formatWalletAmount, getDemoWallet } from '../../services/demo-wallet.js'
 
 const orderShortcutIcons = {
-  trip: '/static/floating-tabs/trips-active.png',
-  time: '/static/booking-icons/clock.png',
-  wallet: '/static/booking-icons/wallet.png',
+  trip: '/static/ride-icons/trips-active.png',
+  time: '/static/ride-icons/clock.png',
+  wallet: '/static/ride-icons/wallet.png',
 }
 
 const avatars = [
@@ -222,7 +222,7 @@ onBackPress(() => {
             <text class="shortcut-title">{{ filter.label }}</text>
           </button>
           <button class="shortcut support-entry" @click="showScreen('support')">
-            <view class="shortcut-icon" aria-hidden="true"><image src="/static/floating-tabs/messages-active.png" mode="aspectFit" /></view>
+            <view class="shortcut-icon" aria-hidden="true"><image src="/static/ride-icons/messages-active.png" mode="aspectFit" /></view>
             <text class="shortcut-title">客服</text>
           </button>
         </view>
@@ -230,7 +230,7 @@ onBackPress(() => {
         <text class="group-title" role="heading" aria-level="2">我的钱包</text>
         <view class="settings-group">
           <button class="setting-row wallet-entry" @click="openWallet">
-            <view class="shortcut-icon" aria-hidden="true"><image src="/static/booking-icons/wallet.png" mode="aspectFit" /></view>
+            <view class="shortcut-icon" aria-hidden="true"><image src="/static/ride-icons/wallet.png" mode="aspectFit" /></view>
             <view class="setting-copy"><text class="setting-name">余额与流水</text><text class="setting-detail">平台内部余额</text></view>
             <text class="wallet-price">¥{{ demoBalance }}</text>
           </button>
@@ -239,15 +239,15 @@ onBackPress(() => {
         <text class="group-title" role="heading" aria-level="2">出行服务</text>
         <view class="settings-group shortcut-grid shortcuts-three">
           <button class="shortcut driver-entry" @click="openDriverQualification">
-            <view class="shortcut-icon" aria-hidden="true"><image src="/static/floating-tabs/profile-active.png" mode="aspectFit" /></view>
+            <view class="shortcut-icon" aria-hidden="true"><image src="/static/ride-icons/profile-active.png" mode="aspectFit" /></view>
             <text class="shortcut-title">{{ isDriver ? '司机服务' : '成为司机' }}</text>
           </button>
           <button class="shortcut recharge-entry" @click="showScreen('recharge')">
-            <view class="shortcut-icon" aria-hidden="true"><image src="/static/booking-icons/credit.png" mode="aspectFit" /></view>
+            <view class="shortcut-icon" aria-hidden="true"><image src="/static/ride-icons/credit.png" mode="aspectFit" /></view>
             <text class="shortcut-title">充值中心</text>
           </button>
           <button class="shortcut guide-entry" @click="openGuide">
-            <view class="shortcut-icon" aria-hidden="true"><image src="/static/booking-icons/guide.png" mode="aspectFit" /></view>
+            <view class="shortcut-icon" aria-hidden="true"><image src="/static/ride-icons/guide.png" mode="aspectFit" /></view>
             <text class="shortcut-title">用户指南</text>
           </button>
         </view>
@@ -255,12 +255,12 @@ onBackPress(() => {
         <text class="group-title" role="heading" aria-level="2">账号与安全</text>
         <view class="settings-group shortcut-grid">
           <button class="shortcut edit-profile" @click="editProfile">
-            <view class="shortcut-icon" aria-hidden="true"><image src="/static/floating-tabs/profile-active.png" mode="aspectFit" /></view>
+            <view class="shortcut-icon" aria-hidden="true"><image src="/static/ride-icons/profile-active.png" mode="aspectFit" /></view>
             <text class="shortcut-title">个人资料</text>
             <text class="shortcut-detail">头像、昵称与联系方式</text>
           </button>
           <button class="shortcut bind-email" @click="editEmail">
-            <view class="shortcut-icon" aria-hidden="true"><image src="/static/booking-icons/mail.png" mode="aspectFit" /></view>
+            <view class="shortcut-icon" aria-hidden="true"><image src="/static/ride-icons/mail.png" mode="aspectFit" /></view>
             <text class="shortcut-title">绑定邮箱</text>
             <text class="shortcut-detail">更换登录邮箱</text>
           </button>
@@ -332,17 +332,17 @@ onBackPress(() => {
 .top-inner { display: flex; align-items: center; gap: 8px; max-width: 540px; min-height: 58px; margin: auto; padding: 0 16px; }
 .back-button { display: grid; width: 37px; min-height: 40px; place-items: center; background: transparent; }
 .back-arrow { width: 8px; height: 8px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }
-.page-title { font-size: 20px; font-weight: 750; letter-spacing: -.02em; }
+.page-title { font-size: 24px; font-weight: 700; letter-spacing: -.025em; }
 .profile-content { max-width: 540px; padding: 19px 16px 34px; margin: 0 auto; }
 .account-card { display: flex; align-items: center; gap: 12px; min-height: 105px; padding: 16px; border: 1px solid var(--ride-line); border-radius: 16px; background: var(--ride-surface); }
-.avatar { display: grid; flex: 0 0 auto; width: 52px; height: 52px; place-items: center; border-radius: 15px; font-size: 22px; font-weight: 740; }
+.avatar { display: grid; flex: 0 0 auto; width: 52px; height: 52px; place-items: center; border-radius: 15px; font-size: 22px; font-weight: 700; }
 .avatar-blue { color: var(--ride-on-primary); background: var(--ride-primary); }
 .avatar-navy { color: var(--ride-on-primary); background: var(--ride-ink); }
 .avatar-ice { color: var(--ride-primary-strong); background: #dbe4ff; }
 .avatar-gray { color: var(--ride-ink); background: #dbe2f0; }
 .account-information, .setting-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 5px; }
 .account-name, .account-email, .setting-detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.account-name { font-size: 20px; font-weight: 750; }
+.account-name { font-size: 20px; font-weight: 700; }
 .account-email, .setting-detail { color: var(--ride-muted); font-size: 13px; }
 .group-title { display: block; margin: 24px 0 8px 4px; color: var(--ride-muted); font-size: 13px; font-weight: 650; }
 .settings-group, .form-card { border: 1px solid var(--ride-line); border-radius: 13px; background: var(--ride-surface); }
@@ -355,7 +355,7 @@ onBackPress(() => {
 .profile-page .shortcut:active { background: var(--ride-soft); }
 .shortcut-icon { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 3px; border-radius: 11px; background: var(--ride-soft); }
 .shortcut-icon image { width: 26px; height: 26px; }
-.shortcut-title { font-size: 14px; font-weight: 710; line-height: 1.25; }
+.shortcut-title { font-size: 14px; font-weight: 700; line-height: 1.25; }
 .shortcut-detail { color: var(--ride-muted); font-size: 11px; line-height: 1.4; }
 .shortcuts-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .shortcuts-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -365,7 +365,7 @@ onBackPress(() => {
 .profile-page .shortcut { min-height: 89px; }
 .profile-page .wallet-entry, .profile-page .help-question { width: 100%; text-align: left; background: transparent; }
 .wallet-entry .shortcut-icon { margin: 0; }
-.wallet-price { color: var(--ride-primary-strong); flex: 0 0 auto; font-weight: 730; font-size: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wallet-price { color: var(--ride-primary-strong); flex: 0 0 auto; font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .panel-copy { display: block; margin-top: 8px; color: var(--ride-muted); font-size: 13px; line-height: 1.6; }
 .help-row + .help-row { border-top: 1px solid var(--ride-line); }
 .profile-page .help-question { min-height: 54px; justify-content: space-between; }
@@ -378,9 +378,9 @@ onBackPress(() => {
 .avatars { display: flex; flex-wrap: wrap; gap: 9px; }
 .profile-page .avatar-choice { padding: 3px; border: 1px solid transparent; border-radius: 14px; background: transparent; }
 .avatar-choice .avatar { width: 39px; height: 39px; border-radius: 10px; font-size: 17px; }
-.profile-page .avatar-chosen { border-color: var(--ride-primary); }
-.profile-input { width: 100%; height: 46px; min-height: 46px; padding: 0 11px; border: 1px solid #b9c6e1; border-radius: 9px; background: var(--ride-surface); color: var(--ride-ink); font-size: 15px; }
-.profile-input:focus-within { border-color: var(--ride-primary); outline: 1px solid var(--ride-primary); }
+.profile-page .avatar-chosen { border-color: var(--ride-primary-strong); }
+.profile-input { width: 100%; height: 46px; min-height: 46px; padding: 0 11px; border: 1px solid #d2d2d7; border-radius: 9px; background: var(--ride-surface); color: var(--ride-ink); font-size: 15px; }
+.profile-input:focus-within { border-color: var(--ride-primary-strong); outline: 1px solid var(--ride-primary); }
 .form-error { display: block; margin: 9px 2px 0; color: #9c2938; font-size: 13px; line-height: 1.55; }
 .profile-page .profile-primary { width: 100%; min-height: 46px; margin-top: 20px; padding: 7px 13px; border-radius: 9px; background: var(--ride-primary); color: var(--ride-on-primary); font-size: 15px; font-weight: 700; }
 .current-email { color: var(--ride-muted); overflow-wrap: anywhere; font-size: 14px; }
@@ -389,7 +389,13 @@ onBackPress(() => {
 .profile-page .send-bind-code { flex: 0 0 auto; min-width: 104px; padding: 6px 8px; border: 1px solid var(--ride-line); border-radius: 9px; color: var(--ride-primary-strong); background: var(--ride-soft); font-size: 13px; white-space: nowrap; }
 .profile-page .send-bind-code[disabled] { color: var(--ride-muted); background: var(--ride-background); }
 .demo-code { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: var(--ride-soft); color: var(--ride-primary-strong); font-size: 13px; }
-.demo-digits { font-weight: 750; letter-spacing: .1em; }
+.demo-digits { font-weight: 700; letter-spacing: .1em; }
+.account-card { border: 0; background: linear-gradient(115deg, #fff0e3, #fff); padding: 20px; }
+.account-name { font-size: 21px; }
+.settings-group, .form-card { border: 0; border-radius: var(--ride-radius); }
+.setting-row { min-height: 56px; }
+.profile-page .profile-primary { background: var(--ride-action); border-radius: 26px; }
+.profile-page .sign-out { color: #c23429; }
 @media (min-width: 700px) {
   .profile-content { padding-top: 25px; }
   .account-card, .form-card { padding: 20px; }

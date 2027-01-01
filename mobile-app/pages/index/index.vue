@@ -7,7 +7,6 @@ import { demoOrder as order, isTripInProgress } from '../../services/demo-ride.j
 import { bookingAddressUrl, defaultPickupId, destinationPlaces, passengerOrderUrl, pickupPlaces, refreshDemoRideOrders, rideModes } from '../../services/demo-booking.js'
 
 const defaultPickup = pickupPlaces.find((place) => place.id === defaultPickupId)
-const suggestedPlace = destinationPlaces[0]
 
 const role = ref('passenger')
 const assistantOpen = ref(false)
@@ -158,22 +157,21 @@ function openDriverWorkbench() {
                 <view class="search-icon" aria-hidden="true" />
                 <text class="destination-name">输入目的地</text>
               </button>
-              <button class="quick-destination" :aria-label="'去' + suggestedPlace.name" @click="openAddresses({ destinationId: suggestedPlace.id })">去{{ suggestedPlace.name }} <text aria-hidden="true">›</text></button>
             </view>
           </view>
           <view v-if="!assistantOpen" class="ride-utilities">
             <view class="utility-list">
               <button class="utility-button assistant-entry" @click="openAssistant">
-                <view class="utility-icon assistant-icon" aria-hidden="true"><image src="/static/booking-icons/assistant.png" mode="aspectFit" /></view><text>AI 叫车</text>
+                <view class="utility-icon assistant-icon" aria-hidden="true"><image src="/static/ride-icons/assistant.png" mode="aspectFit" /></view><text>AI 叫车</text>
               </button>
               <button class="utility-button pool-quote" @click="openAddresses({ mode: 'pool' })">
-                <view class="utility-icon pool-icon" aria-hidden="true"><image src="/static/booking-icons/pool.png" mode="aspectFit" /></view><text>拼车报价</text>
+                <view class="utility-icon pool-icon" aria-hidden="true"><image src="/static/ride-icons/pool.png" mode="aspectFit" /></view><text>拼车报价</text>
               </button>
               <button class="utility-button" @click="openRideUtility('/pages/wallet/index')">
-                <view class="utility-icon wallet-icon" aria-hidden="true"><image src="/static/booking-icons/wallet.png" mode="aspectFit" /></view><text>余额流水</text>
+                <view class="utility-icon wallet-icon" aria-hidden="true"><image src="/static/ride-icons/wallet.png" mode="aspectFit" /></view><text>余额流水</text>
               </button>
               <button class="utility-button" @click="openRideUtility('/pages/guide/index')">
-                <view class="utility-icon guide-icon" aria-hidden="true"><image src="/static/booking-icons/guide.png" mode="aspectFit" /></view><text>出行指南</text>
+                <view class="utility-icon guide-icon" aria-hidden="true"><image src="/static/ride-icons/guide.png" mode="aspectFit" /></view><text>出行指南</text>
               </button>
             </view>
           </view>
@@ -211,14 +209,14 @@ function openDriverWorkbench() {
 </template>
 
 <style scoped>
-.screen { min-height: calc(100vh - var(--window-bottom, 0px)); min-height: calc(100dvh - var(--window-bottom, 0px)); background: var(--ride-background); color: var(--ride-ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+.screen { min-height: calc(100vh - var(--window-bottom, 0px)); min-height: calc(100dvh - var(--window-bottom, 0px)); background: var(--ride-surface); color: var(--ride-ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
 .screen, .screen view, .screen button, .screen input { box-sizing: border-box; }
 .header { padding-top: var(--status-bar-height, 0px); background: var(--ride-surface); border-bottom: 0; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1220px; min-height: 58px; padding: 9px 18px; margin: 0 auto; }
 .brand { display: flex; align-items: center; gap: 9px; }
 .brand-logo { position: relative; display: flex; width: 31px; height: 31px; align-items: center; justify-content: center; border-radius: 10px; background: var(--ride-primary); }
-.brand-road { width: 15px; height: 15px; border: 2px solid var(--ride-on-primary); border-top: 0; border-right: 0; border-radius: 3px; transform: translate(1px,-1px) rotate(-45deg); }
-.brand-name { font-size: 17px; font-weight: 720; letter-spacing: .03em; white-space: nowrap; }
+.brand-road { width: 64%; height: 64%; background: white; clip-path: polygon(3% 42%, 97% 3%, 58% 97%, 46% 54%); }
+.brand-name { font-size: 17px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
 .header-actions { display: flex; align-items: center; gap: 6px; }
 .role-switch { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--ride-line); border-radius: 10px; background: var(--ride-background); }
 .screen button { margin: 0; color: inherit; text-align: left; font-family: inherit; line-height: 1.35; }
@@ -226,10 +224,10 @@ function openDriverWorkbench() {
 .screen button:focus-visible, .screen input:focus-visible { outline: 2px solid var(--ride-primary); outline-offset: 2px; }
 .screen button:not([disabled]):active { transform: translateY(1px); }
 .role-button { min-width: 57px; min-height: 33px; padding: 5px 10px; background: transparent; text-align: center !important; font-size: 13px; font-weight: 600; border-radius: 7px; }
-.role-button.role-active { color: var(--ride-primary-strong); background: var(--ride-surface); box-shadow: 0 1px 2px #23366b12; }
+.role-button.role-active { color: var(--ride-primary-strong); background: var(--ride-surface); box-shadow: 0 1px 2px #19191d0d; }
 .workspace { display: grid; max-width: 1220px; margin: 0 auto; }
-.map-frame { position: relative; height: 276px; overflow: hidden; background: #e3eaf7; isolation: isolate; }
-.ride-home .map-frame { height: 410px; height: clamp(290px, 51vh, 420px); }
+.map-frame { position: relative; height: 276px; overflow: hidden; background: var(--ride-background); isolation: isolate; }
+.ride-home .map-frame { height: 410px; height: clamp(215px, calc(100vh - 348px - var(--status-bar-height, 0px) - var(--ride-tabbar-offset)), 600px); }
 .ride-home.map-compact .map-frame { height: 285px; height: clamp(220px, 36vh, 296px); }
 .map-art { display: block; width: 100%; height: 100%; }
 .map-top { position: absolute; top: 15px; left: 16px; display: flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid var(--ride-line); border-radius: 8px; background: var(--ride-surface); font-size: 13px; font-weight: 700; }
@@ -237,10 +235,10 @@ function openDriverWorkbench() {
 .map-place { position: absolute; width: 12px; height: 12px; display: flex; justify-content: center; align-items: center; transform: translate(-50%,-50%); }
 .pickup-marker { left: 33.75%; top: 68.09%; }
 .pickup-marker-overview { left: 47%; top: 54%; }
-.map-label { position: absolute; bottom: 16px; padding: 5px 8px; border: 1px solid var(--ride-line); border-radius: 8px; background: var(--ride-surface); box-shadow: 0 3px 8px #2439641c; color: var(--ride-ink); font-size: 11px; font-weight: 650; white-space: nowrap; }
+.map-label { position: absolute; bottom: 16px; padding: 5px 8px; border: 1px solid var(--ride-line); border-radius: 8px; background: var(--ride-surface); box-shadow: 0 3px 8px #19191d1c; color: var(--ride-ink); font-size: 11px; font-weight: 650; white-space: nowrap; }
 .map-dot { width: 13px; height: 13px; flex: 0 0 auto; border: 2px solid var(--ride-on-primary); border-radius: 50%; background: var(--ride-primary); box-shadow: 0 0 0 1px var(--ride-primary); }
-.pickup-marker-overview .map-dot-start { box-shadow: 0 0 0 5px #2345e62b; }
-.map-dot-end { border-radius: 4px; background: var(--ride-ink); box-shadow: 0 0 0 1px var(--ride-ink); }
+.pickup-marker-overview .map-dot-start { box-shadow: 0 0 0 5px #16896826; }
+.map-dot-end { border-radius: 4px; background: var(--ride-primary); box-shadow: 0 0 0 1px var(--ride-primary); }
 .map-bottom { position: absolute; bottom: 22px; left: 15px; right: 15px; display: flex; justify-content: space-between; align-items: flex-end; }
 .ride-home .map-bottom { bottom: 45px; }
 .map-caption { color: var(--ride-muted); background: var(--ride-soft); border-radius: 4px; padding: 3px 5px; font-size: 10px; }
@@ -253,9 +251,9 @@ function openDriverWorkbench() {
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
   border: 0;
   border-radius: 22px 22px 0 0;
-  box-shadow: 0 -4px 18px #284b8310;
+  box-shadow: 0 -4px 18px #19191d0d;
 }
-.title { display: block; font-size: 26px; line-height: 1.2; letter-spacing: -.025em; font-weight: 780; }
+.title { display: block; font-size: 26px; line-height: 1.2; letter-spacing: -.025em; font-weight: 700; }
 .screen .pickup-row { display: flex; width: 100%; background: transparent; align-items: center; min-height: 43px; gap: 10px; padding: 0 2px 11px; }
 .stop-icon { flex: 0 0 12px; width: 12px; height: 12px; background: var(--ride-primary); border-radius: 50%; }
 .stop-content { display: flex; min-width: 0; align-items: baseline; flex-wrap: wrap; column-gap: 8px; }
@@ -275,18 +273,16 @@ function openDriverWorkbench() {
 }
 .search-icon { position: relative; width: 17px; height: 17px; flex: 0 0 17px; border: 2px solid var(--ride-primary); border-radius: 50%; }
 .search-icon::after { position: absolute; right: -5px; bottom: -3px; width: 7px; height: 2px; border-radius: 1px; background: var(--ride-primary); transform: rotate(45deg); content: ''; }
-.destination-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 720; }
-.screen button.quick-destination { display: flex; align-self: center; align-items: center; justify-content: center; gap: 4px; flex: 0 0 auto; min-height: 44px; margin-right: 8px; padding: 0 11px; border: 1px solid var(--ride-line); border-radius: 12px; background: var(--ride-surface); color: var(--ride-primary-strong); font-size: 12px; font-weight: 650; white-space: nowrap; }
-.quick-destination text { font-size: 17px; line-height: 1; }
+.destination-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 700; }
 .ride-utilities { margin-top: 12px; }
 .utility-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
 .screen .utility-button { display: flex; min-width: 0; min-height: 76px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 5px; padding: 5px 1px 4px; border-radius: 12px; background: transparent; color: var(--ride-ink); font-size: 12px; font-weight: 600; line-height: 17px; white-space: nowrap; }
 .screen .assistant-entry { color: var(--ride-primary-strong); font-weight: 700; }
 .screen .utility-button:active { background: var(--ride-soft); }
-.utility-icon { display: flex; width: 43px; height: 43px; flex: 0 0 43px; align-items: center; justify-content: center; border: 1px solid #e0e8ff; border-radius: 14px; background: #f0f4ff; box-shadow: 0 2px 4px #263f8910; }
-.utility-icon image { display: block; width: 33px; height: 33px; }
-.assistant-icon { background: #eaf0ff; border-color: #dce5ff; }
-.wallet-icon, .guide-icon { background: #f3f6fc; border-color: #e7ecf6; }
+.utility-icon { display: flex; width: 43px; height: 43px; flex: 0 0 43px; align-items: center; justify-content: center; border: 1px solid var(--ride-line); border-radius: 14px; background: var(--ride-soft); box-shadow: 0 2px 4px #19191d0d; }
+.utility-icon image { display: block; width: 25px; height: 25px; }
+.assistant-icon { background: var(--ride-soft); border-color: #ffe1ca; }
+.wallet-icon, .guide-icon { background: var(--ride-background); border-color: var(--ride-line); }
 .ride-assistant { margin-top: 12px; padding: 12px; border: 1px solid var(--ride-active-line); border-radius: 10px; background: var(--ride-soft); }
 .assistant-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .screen button.assistant-close { display: flex; align-items: center; min-height: 36px; padding: 5px 8px; background: transparent; color: var(--ride-primary-strong); font-size: 12px; }
@@ -295,15 +291,28 @@ function openDriverWorkbench() {
 .assistant-input { flex: 1; min-width: 0; min-height: 42px; padding: 0 9px; border: 1px solid var(--ride-line); border-radius: 8px; background: var(--ride-surface); font-size: 13px; }
 .screen button.assistant-submit { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 7px 10px; border-radius: 8px; background: var(--ride-primary); color: var(--ride-on-primary); font-size: 12px; white-space: nowrap; }
 .assistant-error { display: block; margin-top: 8px; color: #b42d36; font-size: 12px; line-height: 1.5; }
-.section-title { font-size: 15px; font-weight: 720; }
-.screen button.primary { display: flex; width: 100%; min-height: 49px; justify-content: space-between; align-items: center; margin-top: 12px; padding: 9px 15px; border-radius: 9px; color: var(--ride-on-primary); background: var(--ride-primary); font-size: 15px; font-weight: 720; }
+.section-title { font-size: 15px; font-weight: 700; }
+.screen button.primary { display: flex; width: 100%; min-height: 49px; justify-content: space-between; align-items: center; margin-top: 12px; padding: 9px 15px; border-radius: 9px; color: var(--ride-on-primary); background: var(--ride-primary); font-size: 15px; font-weight: 700; }
 .trip-panel .title { margin-bottom: 13px; }
 .status-line { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; font-size: 13px; font-weight: 650; color: var(--ride-primary-strong); }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ride-primary); }
 .trip-summary { display: flex; flex-direction: column; gap: 6px; margin: 16px 0; padding: 14px; border: 1px solid var(--ride-line); border-radius: 10px; background: var(--ride-soft); }
 .summary-pickup, .summary-meta { color: var(--ride-muted); font-size: 13px; }
-.summary-destination { font-size: 19px; font-weight: 720; }
+.summary-destination { font-size: 19px; font-weight: 700; }
+.brand-logo { background: var(--ride-logo); border-radius: 8px; }
+.role-switch { border: none; background: #efeff2; }
+.role-button.role-active { color: var(--ride-ink); box-shadow: 0 1px 4px #0002; }
+.map-top, .map-estimate { border: none; border-radius: 20px; box-shadow: 0 2px 8px #19191d14; }
+.stop-icon, .map-dot-start { background: var(--ride-start); }
+.map-dot-start { box-shadow: 0 0 0 1px var(--ride-start); }
+.stop-icon { width: 10px; height: 10px; flex-basis: 10px; }
+.pickup-name { font-size: 15px; }
+.destination-bar { border: 2px solid var(--ride-primary); border-radius: 16px; background: white; }
+.utility-icon { box-shadow: none; border: none; background: var(--ride-background); }
+.assistant-icon { background: var(--ride-soft); }
+.screen button.primary { border-radius: 26px; background: var(--ride-action); }
 @media (min-width: 800px) {
+  .screen { background: var(--ride-background); }
   .header-inner { min-height: 70px; padding: 10px 30px; }
   .workspace { grid-template-columns: minmax(330px, 435px) minmax(0, 1fr); gap: 22px; align-items: stretch; padding: 26px 30px 32px; }
   .sheet { grid-row: 1; grid-column: 1; margin: 0; padding: 24px; border-radius: 18px; }
@@ -323,7 +332,6 @@ function openDriverWorkbench() {
   .screen .utility-button { min-height: 73px; gap: 4px; font-size: 11px; }
   .screen button.destination { gap: 9px; padding-inline: 10px; }
   .destination-name { font-size: 15px; }
-  .screen button.quick-destination { padding-inline: 8px; }
   .map-frame { height: 243px; }
 }
 </style>

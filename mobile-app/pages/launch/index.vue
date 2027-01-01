@@ -67,17 +67,10 @@ onUnload(() => clearTimeout(launchTimer))
   width: 84px;
   height: 84px;
   border-radius: 28px;
-  background: var(--ride-primary);
+  background: var(--ride-logo);
 }
-.launch-mark {
-  width: 37px;
-  height: 37px;
-  border: solid var(--ride-on-primary);
-  border-width: 0 0 5px 5px;
-  border-radius: 8px;
-  transform: translateY(-7px) rotate(-45deg);
-}
-.launch-name { font-size: 31px; font-weight: 750; letter-spacing: .12em; line-height: 1.2; text-indent: .12em; }
+.launch-mark { width: 64%; height: 64%; background: white; clip-path: polygon(3% 42%, 97% 3%, 58% 97%, 46% 54%); }
+.launch-name { font-size: 31px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
 .launch-status {
   position: absolute;
   right: 16px;
@@ -111,6 +104,7 @@ onUnload(() => clearTimeout(launchTimer))
 }
 .launch-retry::after { border: 0; }
 @keyframes slide { from { transform: translateX(0); } to { transform: translateX(48px); } }
+
 @media (prefers-reduced-motion: reduce) {
   .launch-indicator { animation: none; transform: translateX(24px); }
 }

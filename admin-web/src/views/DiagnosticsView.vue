@@ -69,11 +69,12 @@ async function check(id) {
 </template>
 
 <style scoped>
-.diagnostics-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(200px, 1fr); align-items: start; gap: var(--panel-gap); }
+.diagnostics-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(222px, 1fr); align-items: start; gap: var(--panel-gap); }
 .diagnostics-grid > .panel { margin-bottom: 0; }
 table { min-width: 510px; }
 .diagnostics-summary { display: grid; gap: 8px; margin: 0; }
-.summary-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px; border-radius: var(--control-radius); background: var(--subtle); }
-.summary-item dd { margin: 0; font-size: 1.375rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
-@media (max-width: 900px) { .diagnostics-grid { grid-template-columns: minmax(0, 1fr); } }
+.summary-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--border); }
+.summary-item:last-child { border-bottom: 0; }
+.summary-item dd { font-weight: 600; margin: 0; font-size: 1.375rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+@media (max-width: 1100px) { .diagnostics-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

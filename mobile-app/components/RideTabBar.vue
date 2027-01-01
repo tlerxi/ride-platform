@@ -36,7 +36,7 @@ const items = [
 ]
 
 function iconPath(key, selected) {
-  return `/static/floating-tabs/${key}-${selected ? 'active' : 'inactive'}.png`
+  return `/static/ride-icons/${key}-${selected ? 'active' : 'inactive'}.png`
 }
 
 function go(item) {
@@ -48,31 +48,24 @@ function go(item) {
 .ride-tabbar {
   position: fixed;
   z-index: 1000;
-  left: 50%;
-  bottom: calc(12px + var(--ride-tabbar-offset, env(safe-area-inset-bottom, 0px)));
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   align-items: center;
+  justify-content: center;
   box-sizing: border-box;
-  width: calc(100% - 28px);
-  max-width: 460px;
-  height: 60px;
-  padding: 5px;
-  border: 1px solid rgba(255, 255, 255, .88);
-  border-radius: 999px;
-  background: rgba(247, 249, 255, .94);
-  box-shadow: 0 8px 28px rgba(38, 64, 108, .18), inset 0 1px 0 rgba(255, 255, 255, .9);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  backdrop-filter: blur(18px) saturate(145%);
-}
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .ride-tabbar { background: rgba(245, 248, 255, .66); }
+  padding: 4px 8px calc(4px + var(--ride-tabbar-offset, env(safe-area-inset-bottom, 0px)));
+  background: rgba(255,255,255,.96);
+  border-top: 1px solid var(--ride-line);
+  backdrop-filter: blur(18px);
 }
 .ride-tabbar-item {
+  max-width: 150px;
   display: flex;
   flex: 1 1 0;
   min-width: 0;
-  height: 48px;
+  height: 52px;
   margin: 0;
   padding: 0;
   align-items: center;
@@ -82,7 +75,7 @@ function go(item) {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--ride-ink);
+  color: var(--ride-muted);
   line-height: 1;
   font-size: 12px;
   font-weight: 600;
@@ -90,10 +83,10 @@ function go(item) {
 .ride-tabbar-item::after { border: 0; }
 .ride-tabbar-item.is-active {
   color: var(--ride-primary-strong);
-  background: rgba(35, 69, 230, .12);
+  font-weight: 650;
 }
 .ride-tabbar-item:focus-visible { outline: 2px solid var(--ride-primary); outline-offset: -2px; }
-.ride-tabbar-icon-wrap { position: relative; flex: 0 0 26px; width: 26px; height: 26px; }
+.ride-tabbar-icon-wrap { position: relative; flex: 0 0 24px; width: 24px; height: 24px; }
 .ride-tabbar-icon { display: block; width: 100%; height: 100%; }
 .ride-tabbar-dot { position: absolute; top: -1px; right: -3px; width: 7px; height: 7px; border: 1px solid var(--ride-surface); border-radius: 50%; background: #d75f57; }
 .ride-tabbar-label { white-space: nowrap; }

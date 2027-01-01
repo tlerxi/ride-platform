@@ -103,7 +103,7 @@ function openHome() {
       </view>
 
       <view v-else class="order-card empty-panel">
-        <view class="empty-mark"><image class="empty-icon" src="/static/tabbar/trips-active.png" mode="aspectFit" /></view>
+        <view class="empty-mark"><image class="empty-icon" src="/static/ride-icons/trips-active.png" mode="aspectFit" /></view>
         <text class="empty-title">{{ emptyLabels[selectedOrderFilter] }}</text>
         <text class="order-note">{{ isDriver ? '接单后，订单会显示在这里。' : '叫车后，订单会显示在这里。' }}</text>
         <button class="trip-action empty-action" @click="isDriver ? openWorkbench() : openHome()"><text>{{ isDriver ? '打开工作台' : '去叫车' }}</text></button>
@@ -128,7 +128,7 @@ function openHome() {
 .trips-top { padding-top: var(--status-bar-height, 0px); border-bottom: 1px solid var(--ride-line); background: var(--ride-surface); }
 .top-inner { display: flex; align-items: center; justify-content: space-between; max-width: 540px; min-height: 58px; margin: 0 auto; padding: 0 16px; }
 .trips-page .earnings-link { padding: 6px 0 6px 12px; background: transparent; color: var(--ride-primary-strong); font-size: 13px; font-weight: 650; }
-.trips-title { font-size: 20px; font-weight: 750; letter-spacing: -.02em; }
+.trips-title { font-size: 24px; font-weight: 700; letter-spacing: -.025em; }
 .trips-content { max-width: 540px; margin: 0 auto; padding: 19px 16px 24px; }
 .filter-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
 .trips-page .order-filter { display: flex; align-items: center; justify-content: center; min-height: 41px; padding: 5px; border: 1px solid var(--ride-line); border-radius: 8px; color: var(--ride-muted); background: var(--ride-surface); font-size: 13px; white-space: nowrap; }
@@ -147,11 +147,19 @@ function openHome() {
 .route-point { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--ride-primary); }
 .end-point { border-radius: 2px; background: var(--ride-ink); }
 .order-fare { padding-top: 10px; border-top: 1px solid var(--ride-line); color: var(--ride-muted); font-size: 13px; }
-.fare { color: var(--ride-primary-strong); font-size: 20px; font-weight: 740; font-variant-numeric: tabular-nums; }
+.fare { color: var(--ride-primary-strong); font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .order-note { color: var(--ride-muted); font-size: 13px; line-height: 1.55; }
 .trips-page .trip-action { display: flex; align-items: center; justify-content: center; min-height: 43px; padding: 8px 14px; border-radius: 8px; background: var(--ride-primary); color: var(--ride-on-primary); font-size: 14px; font-weight: 670; }
 .empty-panel { align-items: center; gap: 8px; padding: 29px 11px 25px; text-align: center; }
 .empty-mark { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 5px; border-radius: 12px; background: var(--ride-soft); }
 .empty-icon { width: 24px; height: 24px; }
 .trips-page .empty-action { min-width: 108px; margin-top: 5px; }
+.filter-row { background: #e9e9ed; padding: 4px; border-radius: 13px; gap: 2px; }
+.trips-page .order-filter { border: none; background: transparent; min-height: 36px; }
+.trips-page .filter-selected { color: var(--ride-ink); background: white; box-shadow: 0 1px 4px #0002; }
+.order-card, .empty-panel { border: none; border-radius: var(--ride-radius); }
+.order-status, .trips-page .trip-action { border-radius: 22px; }
+.route-point { background: var(--ride-start); }
+.end-point { background: var(--ride-primary); }
+.fare { font-size: 18px; font-variant-numeric: tabular-nums; }
 </style>

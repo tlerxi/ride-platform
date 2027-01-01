@@ -84,4 +84,7 @@ onBackPress(() => {
 .chevron { color: var(--ride-muted); font-size: 42rpx; }
 .guide-empty { padding: 70rpx 24rpx; border: 1px solid var(--ride-line); border-radius: 24rpx; background: var(--ride-surface); text-align: center; }
 .empty-title { font-size: 28rpx; font-weight: 650; }
+.guide-list { border-radius: var(--ride-radius); }
+.guide-item { min-height: 126rpx; }
+.intro-title { font-size: 42rpx; letter-spacing: -.02em; }
 </style>

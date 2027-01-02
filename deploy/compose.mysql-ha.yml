@@ -1,0 +1,64 @@
+name: ride-mysql-ha
+
+services:
+  core-primary:
+    image: mysql:8.0
+    command:
+      - --server-id=101
+      - --log-bin=mysql-bin
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_HA_ROOT_PASSWORD:?set MYSQL_HA_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:13306:3306"
+    volumes:
+      - core-primary-data:/var/lib/mysql
+
+  core-standby:
+    image: mysql:8.0
+    command:
+      - --server-id=102
+      - --log-bin=mysql-bin
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_HA_ROOT_PASSWORD:?set MYSQL_HA_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:13307:3306"
+    volumes:
+      - core-standby-data:/var/lib/mysql
+
+  operations-primary:
+    image: mysql:8.0
+    command:
+      - --server-id=201
+      - --log-bin=mysql-bin
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_HA_ROOT_PASSWORD:?set MYSQL_HA_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:13406:3306"
+    volumes:
+      - operations-primary-data:/var/lib/mysql
+
+  operations-standby:
+    image: mysql:8.0
+    command:
+      - --server-id=202
+      - --log-bin=mysql-bin
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_HA_ROOT_PASSWORD:?set MYSQL_HA_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:13407:3306"
+    volumes:
+      - operations-standby-data:/var/lib/mysql
+
+volumes:
+  core-primary-data:
+  core-standby-data:
+  operations-primary-data:
+  operations-standby-data:

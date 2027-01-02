@@ -92,7 +92,7 @@ onShow(load)
       <view class="status-card">
         <view class="status-mark" aria-hidden="true">
           <text v-if="paymentStatus === 'paid' || paymentStatus === 'refunded'">✓</text>
-          <image v-else class="status-icon" src="/static/tabbar/trips-active.png" mode="aspectFit" />
+          <image v-else class="status-icon" src="/static/ride-icons/trips-active.png" mode="aspectFit" />
         </view>
         <view class="status-copy"><text class="status-title">{{ heading }}</text><text class="status-note">{{ paymentStatus === 'paid' ? '费用已从账户余额扣除' : paymentStatus === 'refunded' ? '款项已退回账户余额' : canPay ? (order.paymentRequestedAt ? '司机已提醒支付，可使用账户余额结算' : '请确认账单并使用余额支付') : order.status === 'cancelled' ? '这笔订单无需支付' : '费用以行程结束时的账单为准' }}</text></view>
       </view>
@@ -125,34 +125,39 @@ onShow(load)
 </template>
 
 <style scoped>
-.detail-page { min-height: 100vh; box-sizing: border-box; padding-bottom: calc(24px + env(safe-area-inset-bottom)); color: var(--ride-ink, #172440); background: var(--ride-background, #f5f7fc); font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; }
+.detail-page { min-height: 100vh; box-sizing: border-box; padding-bottom: calc(24px + env(safe-area-inset-bottom)); color: var(--ride-ink); background: var(--ride-background); font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; }
 .detail-page view, .detail-page button { box-sizing: border-box; }
 .detail-page button { margin: 0; border: 0; font-family: inherit; line-height: 1.4; }
 .detail-page button::after { border: 0; }
-.detail-page button:focus-visible { outline: 2px solid var(--ride-primary, #2454dc); outline-offset: 2px; }
-.header { padding: var(--status-bar-height, 0px) 16px 0; min-height: 56px; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; background: var(--ride-surface, #fff); }
-.detail-page .back { width: 44px; height: 48px; padding: 0; background: transparent; color: var(--ride-ink, #172440); font-size: 36px; text-align: left; }
+.detail-page button:focus-visible { outline: 2px solid var(--ride-primary); outline-offset: 2px; }
+.header { padding: var(--status-bar-height, 0px) 16px 0; min-height: 56px; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; background: var(--ride-surface); }
+.detail-page .back { width: 44px; height: 48px; padding: 0; background: transparent; color: var(--ride-ink); font-size: 36px; text-align: left; }
 .header-title { font-size: 17px; font-weight: 700; }
 .content { max-width: 540px; margin: 0 auto; padding: 16px; }
 .status-card { display: flex; align-items: center; gap: 13px; padding: 10px 2px 20px; }
-.status-mark { flex: 0 0 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 14px; color: var(--ride-primary, #2454dc); background: var(--ride-soft, #eaf0ff); font-size: 20px; font-weight: 700; }
+.status-mark { flex: 0 0 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 14px; color: var(--ride-primary-strong); background: var(--ride-soft); font-size: 20px; font-weight: 700; }
 .status-icon { width: 24px; height: 24px; }
 .status-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.status-title { font-size: 19px; font-weight: 750; }
-.status-note { color: var(--ride-muted, #77849a); font-size: 12px; line-height: 1.5; }
-.card { margin-bottom: 12px; padding: 16px; border: 1px solid var(--ride-line, #edf0f6); border-radius: 13px; background: var(--ride-surface, #fff); }
+.status-title { font-size: 19px; font-weight: 700; }
+.status-note { color: var(--ride-muted); font-size: 12px; line-height: 1.5; }
+.card { margin-bottom: 12px; padding: 16px; border: 1px solid var(--ride-line); border-radius: 13px; background: var(--ride-surface); }
 .card-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 17px; font-size: 15px; font-weight: 700; }
-.vehicle { color: var(--ride-primary-strong, #2454dc); font-size: 12px; font-weight: 600; }
+.vehicle { color: var(--ride-primary-strong); font-size: 12px; font-weight: 600; }
 .route-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; font-size: 14px; line-height: 1.45; }
-.point { flex: 0 0 8px; width: 8px; height: 8px; margin-top: 6px; background: var(--ride-primary, #2454dc); }
-.start { border-radius: 50%; }.end { border-radius: 2px; background: var(--ride-ink, #172440); }
-.route-name { min-width: 0; overflow-wrap: anywhere; }.route-meta { margin: 13px 0 0 18px; color: var(--ride-muted, #77849a); font-size: 12px; }
-.line { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; color: var(--ride-muted, #77849a); font-size: 13px; line-height: 1.5; }.line text:last-child { color: var(--ride-ink, #172440); text-align: right; }
-.total { margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--ride-line, #edf0f6); color: var(--ride-ink, #172440); font-weight: 650; }.total .amount { color: var(--ride-primary-strong, #2454dc); font-size: 23px; font-weight: 750; font-variant-numeric: tabular-nums; }
-.receipt { margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--ride-line, #edf0f6); }.receipt .line + .line { margin-top: 8px; }
-.detail-page .wallet-row { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0; background: transparent; color: inherit; text-align: left; }.wallet-row view { display: flex; flex-direction: column; gap: 5px; }.wallet-title { font-size: 14px; font-weight: 650; }.wallet-sub, .wallet-link { color: var(--ride-muted, #77849a); font-size: 12px; }.wallet-link { color: var(--ride-primary, #2454dc); }
-.error-message { display: block; margin-top: 14px; color: #b13c38; font-size: 13px; line-height: 1.5; }.detail-page .pay-button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; padding: 8px 12px; margin-top: 17px; border-radius: 9px; color: var(--ride-on-primary, #fff); background: var(--ride-primary, #2454dc); font-size: 15px; font-weight: 700; }.detail-page .pay-button[disabled] { opacity: .6; }
-.credit-area { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 10px; color: var(--ride-muted, #77849a); font-size: 12px; line-height: 1.5; }.detail-page .credit-button { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 12px; border-radius: 7px; color: var(--ride-primary, #2454dc); background: var(--ride-soft, #eaf0ff); font-size: 13px; font-weight: 650; }
-.order-id { padding: 2px; color: var(--ride-muted, #77849a); font-size: 12px; overflow-wrap: anywhere; }.state { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 20px 16px; padding: 40px 16px; border-radius: 13px; color: var(--ride-muted, #77849a); background: var(--ride-surface, #fff); font-size: 13px; text-align: center; }.state-title { color: var(--ride-ink, #172440); font-size: 16px; font-weight: 700; }.detail-page .secondary { margin-top: 8px; padding: 9px 20px; border-radius: 8px; color: var(--ride-primary, #2454dc); background: var(--ride-soft, #eaf0ff); font-size: 13px; }
+.point { flex: 0 0 8px; width: 8px; height: 8px; margin-top: 6px; background: var(--ride-primary); }
+.start { border-radius: 50%; }.end { border-radius: 2px; background: var(--ride-ink); }
+.route-name { min-width: 0; overflow-wrap: anywhere; }.route-meta { margin: 13px 0 0 18px; color: var(--ride-muted); font-size: 12px; }
+.line { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; color: var(--ride-muted); font-size: 13px; line-height: 1.5; }.line text:last-child { color: var(--ride-ink); text-align: right; }
+.total { margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--ride-line); color: var(--ride-ink); font-weight: 650; }.total .amount { color: var(--ride-primary-strong); font-size: 23px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.receipt { margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--ride-line); }.receipt .line + .line { margin-top: 8px; }
+.detail-page .wallet-row { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0; background: transparent; color: inherit; text-align: left; }.wallet-row view { display: flex; flex-direction: column; gap: 5px; }.wallet-title { font-size: 14px; font-weight: 650; }.wallet-sub, .wallet-link { color: var(--ride-muted); font-size: 12px; }.wallet-link { color: var(--ride-primary-strong); }
+.error-message { display: block; margin-top: 14px; color: #b13c38; font-size: 13px; line-height: 1.5; }.detail-page .pay-button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; padding: 8px 12px; margin-top: 17px; border-radius: 9px; color: var(--ride-on-primary); background: var(--ride-primary); font-size: 15px; font-weight: 700; }.detail-page .pay-button[disabled] { opacity: .6; }
+.credit-area { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 10px; color: var(--ride-muted); font-size: 12px; line-height: 1.5; }.detail-page .credit-button { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 12px; border-radius: 7px; color: var(--ride-primary-strong); background: var(--ride-soft); font-size: 13px; font-weight: 650; }
+.order-id { padding: 2px; color: var(--ride-muted); font-size: 12px; overflow-wrap: anywhere; }.state { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 20px 16px; padding: 40px 16px; border-radius: 13px; color: var(--ride-muted); background: var(--ride-surface); font-size: 13px; text-align: center; }.state-title { color: var(--ride-ink); font-size: 16px; font-weight: 700; }.detail-page .secondary { margin-top: 8px; padding: 9px 20px; border-radius: 8px; color: var(--ride-primary-strong); background: var(--ride-soft); font-size: 13px; }
+.card, .status-card { border-radius: var(--ride-radius); }
+.point.start { background: var(--ride-start); }
+.point.end { background: var(--ride-primary); }
+.detail-page .pay-button { border-radius: 60rpx; background: var(--ride-action); }
+.detail-page .credit-button, .detail-page .secondary { border-radius: 60rpx; }
 </style>
 

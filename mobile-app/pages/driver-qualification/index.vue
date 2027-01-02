@@ -241,12 +241,12 @@ onUnload(() => {
 
         <view class="application-shortcuts">
           <button class="shortcut materials-shortcut" @click="openMaterials">
-            <image src="/static/booking-icons/guide.png" mode="aspectFit" aria-hidden="true" />
+            <image src="/static/ride-icons/guide.png" mode="aspectFit" aria-hidden="true" />
             <view><text class="shortcut-title">申请材料</text><text class="shortcut-info">身份证、驾驶证</text></view>
             <view class="chevron" aria-hidden="true" />
           </button>
           <button class="shortcut progress-shortcut" @click="showPanel('progress')">
-            <image src="/static/booking-icons/clock.png" mode="aspectFit" aria-hidden="true" />
+            <image src="/static/ride-icons/clock.png" mode="aspectFit" aria-hidden="true" />
             <view><text class="shortcut-title">审核进度</text><text class="shortcut-info">{{ reviewLabel }}</text></view>
             <view class="chevron" aria-hidden="true" />
           </button>
@@ -321,31 +321,31 @@ onUnload(() => {
 .chevron { flex: 0 0 auto; width: 7px; height: 7px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
 .back-chevron { width: 9px; height: 9px; margin-left: 4px; transform: rotate(-135deg); border-width: 2px 2px 0 0; }
 .qualification-content { width: min(100%, 550px); margin: auto; padding: 14px 14px calc(20px + env(safe-area-inset-bottom, 0px)); }
-.recruit-card { overflow: hidden; border-radius: 19px; background: #e0ebff; }
-.recruit-visual { position: relative; isolation: isolate; height: 287px; overflow: hidden; background: #dbe8ff; }
+.recruit-card { overflow: hidden; border-radius: 19px; background: #ffe1ca; }
+.recruit-visual { position: relative; isolation: isolate; height: 287px; overflow: hidden; background: #ffe1ca; }
 .recruit-photo { position: absolute; width: 100%; left: 0; bottom: -4%; z-index: -2; }
-.recruit-visual::after { position: absolute; inset: 0; z-index: -1; content: ''; background: linear-gradient(180deg, #e6efff 0%, #e6efff 18%, #e6efff72 36%, transparent 57%); }
+.recruit-visual::after { position: absolute; inset: 0; z-index: -1; content: ''; background: linear-gradient(180deg, #fff2e6 0%, #fff2e6 18%, #fff2e672 36%, transparent 57%); }
 .recruit-copy { padding: 18px 18px 0; }
-.hero-location { display: flex; align-items: center; gap: 6px; color: #29437a; font-size: 12px; font-weight: 650; }
+.hero-location { display: flex; align-items: center; gap: 6px; color: #55555b; font-size: 12px; font-weight: 650; }
 .city-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--ride-primary); }
-.recruit-title { display: block; margin-top: 8px; color: #152645; font-size: 30px; line-height: 1.2; font-weight: 790; letter-spacing: -.03em; }
-.recruit-description { display: block; margin-top: 8px; color: #304568; font-size: 13px; line-height: 1.5; }
-.recruit-actions { padding: 12px; background: #e0ebff; }
-.qualification .primary-button { display: flex; width: 100%; min-height: 46px; align-items: center; justify-content: center; gap: 10px; padding: 9px 14px; border-radius: 13px; color: var(--ride-on-primary); background: var(--ride-primary); font-size: 15px; font-weight: 720; }
+.recruit-title { display: block; margin-top: 8px; color: var(--ride-ink); font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -.03em; }
+.recruit-description { display: block; margin-top: 8px; color: #55555b; font-size: 13px; line-height: 1.5; }
+.recruit-actions { padding: 12px; background: #ffe1ca; }
+.qualification .primary-button { display: flex; width: 100%; min-height: 46px; align-items: center; justify-content: center; gap: 10px; padding: 9px 14px; border-radius: 13px; color: var(--ride-on-primary); background: var(--ride-primary); font-size: 15px; font-weight: 700; }
 .qualification .primary-button:active { background: var(--ride-primary-strong); }
 .qualification-primary { position: relative; }
 .qualification-primary .chevron { position: absolute; right: 18px; }
 .qualification .plain-button { display: flex; width: 100%; min-height: 42px; align-items: center; justify-content: center; padding: 6px 10px; background: transparent; color: var(--ride-primary-strong); font-size: 13px; }
 .application-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 18px; }
-.qualification .shortcut { display: flex; width: 100%; min-width: 0; min-height: 72px; align-items: center; gap: 8px; padding: 9px; border-radius: 13px; background: #e8edfc; color: #273967; text-align: left; }
+.qualification .shortcut { display: flex; width: 100%; min-width: 0; min-height: 72px; align-items: center; gap: 8px; padding: 9px; border-radius: 13px; background: var(--ride-soft); color: var(--ride-ink); text-align: left; }
 .qualification .progress-shortcut { background: #e6edf1; color: #2c454f; }
 .shortcut image { flex: 0 0 21px; width: 21px; height: 21px; }
 .shortcut .chevron { margin-left: auto; }
 .shortcut-title, .shortcut-info { display: block; }
-.shortcut-title { font-size: 14px; font-weight: 730; }
+.shortcut-title { font-size: 14px; font-weight: 700; }
 .shortcut-info { margin-top: 3px; color: var(--ride-muted); font-size: 11px; }
 .materials { scroll-margin-top: 68px; }
-.section-title { display: block; margin: 0 0 8px; font-size: 17px; font-weight: 730; line-height: 1.35; }
+.section-title { display: block; margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.35; }
 .material-list, .field-list, .review-card { border: 1px solid var(--ride-line); border-radius: 14px; background: var(--ride-surface); }
 .material-row { display: flex; align-items: center; gap: 10px; min-height: 59px; padding: 10px 13px; }
 .material-row + .material-row { border-top: 1px solid var(--ride-line); }
@@ -369,13 +369,16 @@ onUnload(() => {
 .form-actions { margin-top: 10px; }
 .error-message { display: block; margin: 10px 0; color: #a13232; font-size: 13px; line-height: 1.5; }
 .review-card { padding: 18px 15px 14px; }
-.review-label { display: block; margin-bottom: 7px; font-size: 22px; font-weight: 750; }
+.review-label { display: block; margin-bottom: 7px; font-size: 22px; font-weight: 700; }
 .review-label.pending { color: var(--ride-primary-strong); }
 .review-label.rejected { color: #954929; }
 .review-label.approved { color: #186a52; }
 .review-row { display: flex; justify-content: space-between; gap: 8px; padding-top: 11px; border-top: 1px solid var(--ride-line); font-size: 13px; }
 .review-feedback { display: grid; gap: 6px; margin-top: 12px; padding: 12px; border-radius: 8px; background: #fbefe7; color: #77452c; font-size: 13px; line-height: 1.5; }
 .qualification .progress-primary, .qualification .progress-return { margin-top: 12px; }
+.qualification .primary-button { border-radius: 26px; }
+.qualification .primary-button:not(:active) { background: var(--ride-action); }
+.review-card, .recruit-card { border-radius: var(--ride-radius); }
 @media (max-width: 350px) {
   .recruit-visual { height: 248px; }
   .recruit-copy { padding-inline: 15px; }

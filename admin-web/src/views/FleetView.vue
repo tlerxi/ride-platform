@@ -326,10 +326,8 @@ onMounted(() => drivers.load())
 </template>
 
 <style scoped>
+.fleet-tabs { margin-bottom: var(--panel-gap); }
 .fleet-page > .page-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
-.fleet-tabs { display: flex; gap: .5rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); }
-.fleet-tab { padding: .6rem .75rem; background: transparent; border: 0; border-bottom: 2px solid transparent; cursor: pointer; color: var(--muted); font-size: .9375rem; }
-.fleet-tab.current { color: var(--accent); border-color: currentColor; font-weight: 650; }
 .fleet-check { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; }
 .record-id { display: block; margin-top: .2rem; color: var(--muted); font-size: .83rem; }
 .status[data-state="PENDING"] { background: var(--status-warning-bg); color: var(--status-warning-text); }

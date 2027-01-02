@@ -113,31 +113,25 @@ onUnload(() => clearInterval(clockTimer))
 <template>
   <view class="login-screen">
     <view class="login-panel">
-      <view class="login-brand">
-        <view class="login-logo" aria-hidden="true"><view class="login-mark" /></view>
-        <text>长安出行</text>
-      </view>
+      <view class="app-icon" aria-hidden="true"><view class="arrow" /></view>
 
       <view class="login-intro">
-        <text class="login-title" role="heading" aria-level="1">邮箱登录</text>
-        <text class="login-subtitle">乘客和司机共用一个账号。</text>
+        <text class="login-title" role="heading" aria-level="1">欢迎登录长安出行</text>
+        <text class="login-subtitle">乘客和司机共用一个邮箱账号</text>
       </view>
 
       <view class="login-form">
-        <view class="field-label-row">
-          <text class="field-label">邮箱地址</text>
-          <button class="demo-fill" :disabled="submitting" @click="email = demoEmail">使用示例邮箱</button>
+        <view class="input-row">
+          <input v-model="email" class="login-input email-input" :class="{ 'input-error': emailError }"
+            aria-label="邮箱地址" :aria-invalid="!!emailError" placeholder="请输入邮箱地址"
+            placeholder-class="login-placeholder" type="text" inputmode="email" maxlength="254"
+            :disabled="submitting" />
         </view>
-        <input v-model="email" class="login-input email-input" :class="{ 'input-error': emailError }"
-          aria-label="邮箱地址" :aria-invalid="!!emailError" placeholder="name@example.com"
-          placeholder-class="login-placeholder" type="text" inputmode="email" maxlength="254"
-          :disabled="submitting" />
         <text v-if="emailError" class="field-error" role="alert">{{ emailError }}</text>
 
-        <text class="field-label code-label">验证码</text>
-        <view class="code-row">
+        <view class="input-row">
           <input v-model="code" class="login-input code-input" :class="{ 'input-error': codeError }"
-            aria-label="验证码" :aria-invalid="!!codeError" placeholder="6 位数字"
+            aria-label="验证码" :aria-invalid="!!codeError" placeholder="6 位验证码"
             placeholder-class="login-placeholder" type="number" maxlength="6" confirm-type="go"
             :disabled="submitting" @confirm="login" />
           <button class="send-code" :disabled="resendSeconds > 0 || submitting" @click="sendCode">
@@ -152,10 +146,13 @@ onUnload(() => clearInterval(clockTimer))
         </view>
 
         <button class="login-submit" :loading="submitting" :disabled="submitting" @click="login">
-          {{ submitting ? '正在进入' : '验证并登录' }}
+          {{ submitting ? '正在进入' : '登录' }}
         </button>
         <text v-if="submitError" class="field-error" role="alert">{{ submitError }}</text>
-        <text class="login-note">演示模式，验证码显示在页面上，无需查收邮件。</text>
+        <view class="login-demo">
+          <button class="demo-fill" :disabled="submitting" @click="email = demoEmail">填入示例邮箱</button>
+          <text class="login-note">演示验证码会显示在本页</text>
+        </view>
       </view>
     </view>
   </view>
@@ -163,89 +160,57 @@ onUnload(() => clearInterval(clockTimer))
 
 <style scoped>
 .login-screen {
-  box-sizing: border-box;
   min-height: 100vh;
-  min-height: 100dvh;
-  padding: max(42px, calc(var(--status-bar-height, 0px) + 30px)) 24px 36px;
-  background: var(--ride-surface);
-  color: var(--ride-ink);
+  padding: calc(var(--status-bar-height, 0px) + 8vh) 28px 36px;
+  box-sizing: border-box;
+  background: linear-gradient(165deg, #fff2e6, #fff 32%);
+  color: #1b1b1d;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-.login-panel { box-sizing: border-box; width: 100%; max-width: 420px; margin: 0 auto; }
-.login-brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 740; }
-.login-logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ride-primary); }
-.login-mark { width: 15px; height: 15px; border: solid var(--ride-on-primary); border-width: 0 0 2px 2px; border-radius: 3px; transform: translateY(-3px) rotate(-45deg); }
-.login-intro { margin-top: 38px; }
-.login-title { display: block; font-size: 34px; line-height: 1.18; font-weight: 750; letter-spacing: -.035em; }
-.login-subtitle { display: block; margin-top: 10px; color: var(--ride-muted); font-size: 14px; line-height: 1.6; }
-.login-form { margin-top: 32px; }
-.field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
-.field-label { display: block; font-size: 14px; font-weight: 675; }
-.login-screen button { box-sizing: border-box; margin: 0; line-height: 1.35; font-family: inherit; }
-.login-screen button::after { border: 0; }
-.login-screen button:focus-visible { outline: 2px solid var(--ride-primary); outline-offset: 2px; }
-.login-screen button:not([disabled]):active { transform: translateY(1px); }
-.demo-fill { min-height: 40px; padding: 5px 0 5px 8px; background: transparent; color: var(--ride-primary-strong); font-size: 13px; }
-.login-input {
-  box-sizing: border-box;
-  width: 100%;
-  height: 52px;
-  min-height: 52px;
-  padding: 0 13px;
-  border: 1px solid #b9c6e1;
-  border-radius: 10px;
-  background: var(--ride-surface);
-  color: var(--ride-ink);
-  font-size: 16px;
-}
-.login-input:focus-within { border-color: var(--ride-primary); outline: 1px solid var(--ride-primary); }
-.login-placeholder { color: var(--ride-muted); font-size: 14px; }
-.login-input.input-error { border-color: #b33d45; }
-.code-label { margin: 21px 0 8px; }
-.code-row { display: flex; gap: 9px; align-items: stretch; }
-.code-input { min-width: 0; flex: 1; }
-.send-code {
-  flex: 0 0 auto;
-  min-width: 110px;
-  padding: 6px 10px;
-  border: 1px solid var(--ride-line);
-  border-radius: 10px;
-  background: var(--ride-soft);
-  color: var(--ride-primary-strong);
-  font-size: 13px;
-  font-weight: 650;
-  white-space: nowrap;
-}
-.send-code[disabled] { background: var(--ride-background); color: var(--ride-muted); }
-.field-error { display: block; margin-top: 7px; color: #9c2938; font-size: 13px; line-height: 1.5; }
-.demo-code {
+.login-panel { max-width: 420px; margin: auto; }
+.app-icon {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 13px;
-  padding: 9px 12px;
-  background: var(--ride-soft);
-  color: var(--ride-primary-strong);
-  border-radius: 8px;
-  font-size: 13px;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  background: var(--ride-logo);
+  box-shadow: inset 0 1px 1px #ffffff50;
 }
-.demo-digits { font-size: 16px; font-weight: 750; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
-.login-screen .login-submit {
-  width: 100%;
-  min-height: 52px;
-  margin-top: 25px;
-  padding: 10px 16px;
-  border-radius: 10px;
-  background: var(--ride-primary);
-  color: var(--ride-on-primary);
-  font-size: 15px;
-  font-weight: 730;
+.arrow {
+  width: 40px;
+  height: 40px;
+  background: white;
+  clip-path: polygon(3% 42%, 97% 3%, 58% 97%, 46% 54%);
 }
-.login-submit[disabled] { opacity: .72; }
-.login-note { display: block; margin-top: 14px; text-align: center; color: var(--ride-muted); font-size: 12px; line-height: 1.55; }
-@media (min-width: 700px) {
-  .login-screen { display: flex; align-items: flex-start; justify-content: center; padding-top: 70px; background: var(--ride-background); }
-  .login-panel { max-width: 454px; padding: 35px 39px; border: 1px solid var(--ride-line); border-radius: 18px; background: var(--ride-surface); }
+.login-intro { margin: 28px 0 36px; }
+.login-title { display: block; font-size: clamp(25px, 7.6vw, 32px); line-height: 1.3; font-weight: 700; }
+.login-subtitle { display: block; margin-top: 10px; color: #707177; font-size: 15px; }
+.input-row { display: flex; align-items: center; min-height: 66px; border-bottom: 1px solid #e6e6e8; }
+.input-row:focus-within { border-color: #ff6916; }
+.login-input { flex: 1; min-width: 0; height: 48px; padding: 0; font-size: 18px; border: 0; background: none; color: inherit; }
+.login-placeholder, .login-input::placeholder { color: #88898e; font-size: 17px; }
+.login-screen button { margin: 0; padding: 0; background: transparent; font-family: inherit; border: 0; line-height: 1.4; }
+.login-screen button::after { border: 0; }
+.login-screen button:active { opacity: .75; }
+.login-screen .demo-fill, .login-screen .send-code { flex: none; min-height: 44px; padding-left: 8px; font-size: 14px; color: #606166; }
+.login-screen .send-code { color: #c94800; font-size: 15px; font-weight: 550; padding: 0 0 0 15px; position: relative; }
+.send-code::before { content: ''; position: absolute; left: 0; top: 12px; height: 20px; width: 1px; background: #e2e2e4; }
+.login-screen button[disabled] { opacity: .55; }
+.field-error { display: block; color: #b52623; font-size: 13px; margin-top: 8px; }
+.demo-code { display: flex; justify-content: space-between; align-items: center; background: #fff5ed; color: #9d3900; margin-top: 14px; padding: 12px; border-radius: 10px; font-size: 14px; }
+.demo-digits { font-weight: 700; font-size: 17px; letter-spacing: 2px; }
+.login-screen .login-submit { margin-top: 34px; width: 100%; height: 52px; background: var(--ride-action); color: #fff; font-size: 18px; font-weight: 600; border-radius: 27px; }
+.login-demo { display: flex; flex-direction: column; align-items: center; margin-top: 12px; }
+.login-screen .demo-fill { padding: 0 12px; color: #48494f; }
+.login-note { color: #76767d; font-size: 13px; }
+@media (max-width: 360px) {
+  .login-screen { padding-inline: 22px; }
+  .login-screen .send-code { font-size: 14px; }
+}
+@media (max-height: 680px) {
+  .login-intro { margin: 20px 0 16px; }
+  .login-screen .login-submit { margin-top: 24px; }
 }
 </style>

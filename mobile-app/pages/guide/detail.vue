@@ -82,4 +82,8 @@ onBackPress(({ from }) => {
 .empty-title { font-size: 28rpx; font-weight: 650; }
 .empty-copy { margin-top: 12rpx; color: var(--ride-muted); font-size: 24rpx; line-height: 1.6; }
 .guide-page .return-button { margin: 28rpx auto 0; padding: 0 36rpx; border-radius: 36rpx; background: var(--ride-soft); color: var(--ride-primary-strong); font-size: 25rpx; line-height: 2.6; }
+.article { border-radius: var(--ride-radius); }
+.guide-detail-title { font-size: 42rpx; letter-spacing: -.02em; }
+.paragraph { line-height: 1.85; }
+.guide-page .return-button { border-radius: 48rpx; }
 </style>
